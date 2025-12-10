@@ -92,6 +92,22 @@ sui move test
 sui client publish
 ```
 
+After deploying, you'll receive a **Package ID**. Copy it and update `ui/src/networkConfig.ts`:
+
+```typescript
+const PACKAGE_ID = "0xYOUR_PACKAGE_ID_HERE";
+```
+
+Then rebuild and push:
+```bash
+cd ../ui
+npm run build
+cd ..
+git add .
+git commit -m "Add Package ID to networkConfig"
+git push origin main
+```
+
 ## "Admin Panel" Is Not Visible Issue
 
 If you're unable to see the admin panels in your deployed application, it means your wallet address doesn't have the AdminCap. To resolve this issue, you need to use the address that published the package.
